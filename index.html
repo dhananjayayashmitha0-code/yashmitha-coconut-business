@@ -1,0 +1,1320 @@
+
+<!DOCTYPE html>
+<html lang="si" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>යශ්මිත ව්‍යාපාරිකයෝ | Yashmitha Coconut Business</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Abhaya Libre & Noto Sans Sinhala -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sinhala: ['"Noto Sans Sinhala"', 'sans-serif'],
+            heading: ['"Abhaya Libre"', '"Noto Sans Sinhala"', 'serif'],
+          },
+          colors: {
+            brand: {
+              forest: '#183D2B',
+              green: '#1E4631',
+              greenLight: '#2B6244',
+              brown: '#4E2E1E',
+              brownDark: '#2E190E',
+              gold: '#C89B3C',
+              goldLight: '#E3C06E',
+              cream: '#F9F5EC',
+              creamDark: '#EFE7D4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans Sinhala', sans-serif;
+      background-color: #F9F5EC;
+      color: #2E190E;
+    }
+    .font-display {
+      font-family: 'Abhaya Libre', 'Noto Sans Sinhala', serif;
+    }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(200, 155, 60, 0.25), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(200, 155, 60, 0.14), transparent 40%),
+        linear-gradient(135deg, #1E4631 0%, #2E190E 100%);
+    }
+    .hero-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .ornate-card {
+      border: 2px solid #C89B3C;
+      box-shadow:
+        0 18px 40px rgba(46, 25, 14, 0.08),
+        inset 0 0 0 5px #FFFFFF,
+        inset 0 0 0 6px rgba(78, 46, 30, 0.18);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #4E2E1E, #2E190E);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(46, 25, 14, 0.24);
+    }
+    .admin-tab.active {
+      background-color: #1E4631;
+      color: #FFFFFF;
+    }
+
+    /* Animated Intro Splash Screen */
+    .splash-bg {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(200, 155, 60, 0.28) 0%, transparent 55%),
+        linear-gradient(145deg, #0F2A1D 0%, #2E190E 55%, #1A0F0A 100%);
+    }
+    @keyframes floatGlow {
+      0%, 100% { transform: translateY(0px) scale(1); box-shadow: 0 0 32px rgba(200, 155, 60, 0.35); }
+      50% { transform: translateY(-8px) scale(1.03); box-shadow: 0 0 58px rgba(227, 192, 110, 0.72); }
+    }
+    @keyframes fadeUpIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmerGold {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes fillProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    @keyframes spinRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .splash-logo {
+      animation: floatGlow 3.2s ease-in-out infinite;
+    }
+    .splash-ring {
+      animation: spinRing 16s linear infinite;
+    }
+    .splash-title {
+      background: linear-gradient(90deg, #C89B3C, #FFF0B8, #C89B3C, #E3C06E);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerGold 4s ease infinite, fadeUpIn 0.8s ease-out forwards;
+    }
+    .splash-fade-1 { animation: fadeUpIn 1s ease-out forwards; }
+    .splash-fade-2 { animation: fadeUpIn 1.2s ease-out forwards; }
+    .splash-progress-fill {
+      animation: fillProgress 3.5s linear forwards;
+    }
+    #splashScreen.splash-hide {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.03);
+    }
+    .gold-particle {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #FFE8A8 0%, rgba(200, 155, 60, 0) 70%);
+      pointer-events: none;
+      animation: floatGlow 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-gold selection:text-brand-brownDark min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- ==========================================
+       1. AUTO-PLAYING CINEMATIC INTRO SPLASH SCREEN
+       ========================================== -->
+  <div id="splashScreen" class="fixed inset-0 z-[100] splash-bg flex flex-col items-center justify-center p-6 text-center transition-all duration-700">
+    <!-- Subtle Golden Border Frame -->
+    <div class="absolute inset-4 sm:inset-8 border border-brand-gold/35 rounded-[32px] pointer-events-none"></div>
+    <div class="absolute inset-6 sm:inset-10 border border-brand-gold/15 rounded-[26px] pointer-events-none"></div>
+
+    <!-- Top-Right Discreet Controls -->
+    <div class="absolute top-6 right-6 sm:top-10 sm:right-10 z-20 flex items-center gap-2">
+      <button type="button" onclick="speakWelcome()" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-brand-gold/30 border border-brand-gold/40 text-[#FFE8A8] text-xs font-bold backdrop-blur-sm transition cursor-pointer">
+        🔊 ශබ්දය
+      </button>
+      <button type="button" onclick="enterWebsite(false)" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-brand-cream text-xs font-bold backdrop-blur-sm transition cursor-pointer">
+        මග හරින්න ›
+      </button>
+    </div>
+
+    <!-- Subtle Golden Ambient Particles -->
+    <div class="gold-particle w-24 h-24 top-[14%] left-[12%] opacity-40" style="animation-delay:0.2s;"></div>
+    <div class="gold-particle w-16 h-16 top-[22%] right-[15%] opacity-50" style="animation-delay:1.1s;"></div>
+    <div class="gold-particle w-20 h-20 bottom-[18%] left-[18%] opacity-35" style="animation-delay:2s;"></div>
+    <div class="gold-particle w-28 h-28 bottom-[14%] right-[12%] opacity-30" style="animation-delay:0.7s;"></div>
+
+    <div class="relative z-10 max-w-xl w-full flex flex-col items-center space-y-6">
+      <!-- Glowing Custom Inline SVG Heritage Logo with Rotating Golden Crest Ring -->
+      <div class="relative flex items-center justify-center">
+        <div class="splash-ring absolute w-44 h-44 sm:w-52 sm:h-52 rounded-full border border-dashed border-brand-gold/60"></div>
+        <div class="splash-logo w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-brand-cream border-4 border-brand-gold p-1.5 flex items-center justify-center overflow-hidden">
+          <!-- ඔබේ සැබෑ ලෝගෝ පින්තූරය logo.jpg ලෙස මෙම ගොනුව ඇති ෆෝල්ඩරයටම දමා පහත comment එක ඉවත් කරන්න -->
+          <!-- <img src="logo.jpg" alt="Yashmitha Coconut Business Logo" class="w-full h-full object-cover rounded-full" /> -->
+          <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Yashmitha Coconut Business Heritage Emblem">
+            <circle cx="60" cy="60" r="56" fill="#F9F5EC" stroke="#4E2E1E" stroke-width="3.5"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#C89B3C" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <circle cx="60" cy="60" r="44" fill="#EFE7D4" fill-opacity="0.55" stroke="#1E4631" stroke-width="1"/>
+            <!-- Rising Sun Halo -->
+            <circle cx="60" cy="48" r="18" fill="#E3C06E" fill-opacity="0.32"/>
+            <!-- Left Stylized Palm -->
+            <path d="M46 86 Q40 66 44 46" stroke="#4E2E1E" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M44 46 C32 36, 20 38, 16 47 C27 42, 36 44, 44 50 Z" fill="#1E4631"/>
+            <path d="M44 45 C36 28, 26 24, 19 30 C29 30, 38 37, 44 46 Z" fill="#2B6244"/>
+            <path d="M44 45 C52 30, 62 28, 67 35 C58 36, 51 41, 44 47 Z" fill="#1E4631"/>
+            <!-- Right Stylized Palm -->
+            <path d="M74 86 Q80 66 76 46" stroke="#4E2E1E" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M76 46 C88 36, 100 38, 104 47 C93 42, 84 44, 76 50 Z" fill="#1E4631"/>
+            <path d="M76 45 C84 28, 94 24, 101 30 C91 30, 82 37, 76 46 Z" fill="#2B6244"/>
+            <path d="M76 45 C68 30, 58 28, 53 35 C62 36, 69 41, 76 47 Z" fill="#1E4631"/>
+            <!-- Ground Arch -->
+            <path d="M26 88 Q60 76 94 88" stroke="#1E4631" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Coconut Cluster Centerpiece -->
+            <circle cx="53" cy="78" r="8.5" fill="#4E2E1E" stroke="#C89B3C" stroke-width="1"/>
+            <circle cx="67" cy="78" r="8.5" fill="#2E190E" stroke="#C89B3C" stroke-width="1"/>
+            <circle cx="60" cy="69" r="9" fill="#5C3622" stroke="#E3C06E" stroke-width="1.2"/>
+            <!-- Highlight Dots on Coconuts -->
+            <circle cx="57" cy="66" r="2" fill="#E3C06E" fill-opacity="0.7"/>
+            <circle cx="50" cy="75" r="1.5" fill="#E3C06E" fill-opacity="0.5"/>
+            <circle cx="64" cy="75" r="1.5" fill="#E3C06E" fill-opacity="0.5"/>
+            <!-- Warm Golden Bottom Laurel Arcs -->
+            <path d="M24 72 Q30 92 52 99" stroke="#C89B3C" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M96 72 Q90 92 68 99" stroke="#C89B3C" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <circle cx="60" cy="100" r="2.5" fill="#C89B3C"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bold Golden Animated Typography -->
+      <div class="space-y-2">
+        <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#FFE8A8]/85 font-semibold splash-fade-1">
+          Sri Lankan Heritage Quality
+        </p>
+        <h1 class="splash-title font-display text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight">
+          Yashmitha Coconut Business
+        </h1>
+        <p class="splash-fade-1 font-display text-xl sm:text-2xl font-bold text-brand-cream tracking-wide pt-1">
+          යශ්මිත ව්‍යාපාරිකයෝ | පොල් • පොල්තෙල් • කොප්පරා
+        </p>
+      </div>
+
+      <!-- Smooth 3.5s Golden Loading Progress Bar -->
+      <div class="splash-fade-2 w-64 sm:w-80 pt-2 space-y-2">
+        <div class="h-1.5 w-full bg-white/15 rounded-full overflow-hidden border border-brand-gold/30">
+          <div class="splash-progress-fill h-full bg-gradient-to-r from-brand-gold via-[#FFF0B8] to-brand-gold rounded-full"></div>
+        </div>
+        <p class="text-[11px] text-[#FFE8A8]/75 tracking-wide">සාදරයෙන් පිළිගනිමු...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       2. STICKY GLASSMORPHISM HEADER / NAVBAR
+       ========================================== -->
+  <header class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b-2 border-brand-gold/70 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-3 min-w-0 group">
+        <div class="w-12 h-12 rounded-full bg-brand-cream border-2 border-brand-brown p-0.5 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-md group-hover:scale-105 transition-transform">
+          <!-- <img src="logo.jpg" alt="යශ්මිත ව්‍යාපාරිකයෝ ලෝගෝ" class="w-full h-full object-cover rounded-full" /> -->
+          <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo">
+            <circle cx="60" cy="60" r="56" fill="#F9F5EC" stroke="#4E2E1E" stroke-width="4"/>
+            <circle cx="60" cy="60" r="49" fill="none" stroke="#C89B3C" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M46 86 Q40 66 44 46" stroke="#4E2E1E" stroke-width="5" stroke-linecap="round"/>
+            <path d="M44 46 C32 36, 20 38, 16 47 C27 42, 36 44, 44 50 Z" fill="#1E4631"/>
+            <path d="M44 45 C36 28, 26 24, 19 30 C29 30, 38 37, 44 46 Z" fill="#2B6244"/>
+            <path d="M74 86 Q80 66 76 46" stroke="#4E2E1E" stroke-width="5" stroke-linecap="round"/>
+            <path d="M76 46 C88 36, 100 38, 104 47 C93 42, 84 44, 76 50 Z" fill="#1E4631"/>
+            <path d="M76 45 C84 28, 94 24, 101 30 C91 30, 82 37, 76 46 Z" fill="#2B6244"/>
+            <circle cx="53" cy="78" r="8.5" fill="#4E2E1E"/>
+            <circle cx="67" cy="78" r="8.5" fill="#2E190E"/>
+            <circle cx="60" cy="69" r="9" fill="#5C3622" stroke="#E3C06E" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="font-display font-extrabold text-lg sm:text-xl text-brand-brown truncate leading-tight">යශ්මිත ව්‍යාපාරිකයෝ</p>
+          <p class="text-[11px] text-brand-green font-semibold truncate hidden sm:block">පොල් කැඩීම සහ මිලදී ගැනීමේ ඔබේ විශ්වාසවන්ත සහකරු</p>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-brand-brownDark">
+        <a href="#services" class="hover:text-brand-green transition">සේවාවන්</a>
+        <a href="#order" class="hover:text-brand-green transition">ඇණවුම් කරන්න</a>
+        <a href="#reminder" class="hover:text-brand-green transition">පොල් කැඩීමේ මතක් කිරීම</a>
+        <a href="#vision" class="hover:text-brand-green transition">දැක්ම &amp; මෙහෙවර</a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a id="headerWaLink" href="https://wa.me/94757203375" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#1ebe57] text-[#0B2D18] text-xs sm:text-sm font-extrabold shadow-sm transition">
+          <span>💬</span> WhatsApp
+        </a>
+        <button type="button" onclick="openSettingsModal()" title="Settings" aria-label="Settings" class="w-10 h-10 rounded-full bg-brand-brown/10 hover:bg-brand-brown hover:text-brand-cream text-brand-brown flex items-center justify-center border border-brand-gold/60 transition cursor-pointer">
+          ⚙️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       3. HERO SECTION
+       ========================================== -->
+  <section id="home" class="hero-bg text-white border-b-4 border-brand-gold overflow-hidden">
+    <div class="hero-pattern">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <span class="inline-flex items-center gap-2 bg-brand-gold/20 border border-brand-gold/60 text-[#FFE8A8] text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full backdrop-blur-sm">
+            ✨ පොල් • පොල්තෙල් • කොප්පරා — සියල්ල එකම තැනකින්
+          </span>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.15] tracking-wide">
+            යශ්මිත <span class="text-brand-goldLight">ව්‍යාපාරිකයෝ</span>
+          </h1>
+          <p class="text-sm sm:text-lg text-brand-cream/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            විවිධ ප්‍රමාණයන්ගෙන් යුත් පොල්, පිරිසිදු සුදු පොල්තෙල් හා සාමාන්‍ය පොල්තෙල්, කොප්පරා මිලදී ගැනීම හා විකිණීම, සහ පළපුරුදු පොල් කැඩීමේ සේවාව — විශ්වාසයෙන් හා සාධාරණ මිලට.
+          </p>
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#order" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-brand-gold hover:bg-brand-goldLight text-brand-brownDark font-extrabold text-sm sm:text-base shadow-xl hover:-translate-y-0.5 transition-all">
+              🛒 දැන්ම ඇණවුම් කරන්න
+            </a>
+            <a href="#vision" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/35 text-white font-bold text-sm sm:text-base transition-all">
+              අපේ දැක්ම &amp; මෙහෙවර
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-brand-cream text-brand-brownDark rounded-[28px] p-7 sm:p-8 border-4 border-brand-gold shadow-2xl text-center space-y-5 relative">
+            <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-full bg-white border-4 border-brand-brown flex items-center justify-center overflow-hidden shadow-inner ring-4 ring-brand-gold/25 p-1">
+              <!-- <img src="logo.jpg" alt="යශ්මිත ව්‍යාපාරිකයෝ" class="w-full h-full object-cover rounded-full" /> -->
+              <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Yashmitha Emblem">
+                <circle cx="60" cy="60" r="56" fill="#F9F5EC" stroke="#4E2E1E" stroke-width="3.5"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#C89B3C" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <circle cx="60" cy="48" r="18" fill="#E3C06E" fill-opacity="0.32"/>
+                <path d="M46 86 Q40 66 44 46" stroke="#4E2E1E" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M44 46 C32 36, 20 38, 16 47 C27 42, 36 44, 44 50 Z" fill="#1E4631"/>
+                <path d="M44 45 C36 28, 26 24, 19 30 C29 30, 38 37, 44 46 Z" fill="#2B6244"/>
+                <path d="M44 45 C52 30, 62 28, 67 35 C58 36, 51 41, 44 47 Z" fill="#1E4631"/>
+                <path d="M74 86 Q80 66 76 46" stroke="#4E2E1E" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M76 46 C88 36, 100 38, 104 47 C93 42, 84 44, 76 50 Z" fill="#1E4631"/>
+                <path d="M76 45 C84 28, 94 24, 101 30 C91 30, 82 37, 76 46 Z" fill="#2B6244"/>
+                <path d="M76 45 C68 30, 58 28, 53 35 C62 36, 69 41, 76 47 Z" fill="#1E4631"/>
+                <path d="M26 88 Q60 76 94 88" stroke="#1E4631" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="53" cy="78" r="8.5" fill="#4E2E1E" stroke="#C89B3C" stroke-width="1"/>
+                <circle cx="67" cy="78" r="8.5" fill="#2E190E" stroke="#C89B3C" stroke-width="1"/>
+                <circle cx="60" cy="69" r="9" fill="#5C3622" stroke="#E3C06E" stroke-width="1.2"/>
+                <path d="M24 72 Q30 92 52 99" stroke="#C89B3C" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M96 72 Q90 92 68 99" stroke="#C89B3C" stroke-width="2" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-brand-brown">යශ්මිත ව්‍යාපාරිකයෝ</h2>
+              <p class="text-xs sm:text-sm text-brand-green font-bold mt-1">ක්ෂණික විමසීම් සහ WhatsApp ඇණවුම්</p>
+            </div>
+            <div class="flex flex-col gap-2.5 text-sm font-bold">
+              <a id="heroPhone1Link" href="tel:0773664116" class="flex items-center justify-center gap-2 bg-white hover:bg-brand-creamDark border border-brand-brown/20 rounded-2xl py-3 px-4 shadow-sm transition">
+                <span>📞</span> <span id="heroPhone1Text">077 366 4116</span>
+              </a>
+              <a id="heroPhone2Link" href="https://wa.me/94757203375" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/60 text-brand-forest rounded-2xl py-3 px-4 shadow-sm transition">
+                <span>💬</span> <span id="heroPhone2Text">075 720 3375</span> <span class="text-xs font-semibold opacity-80">(WhatsApp)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       MAIN CONTENT
+       ========================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-14 space-y-20">
+
+    <!-- 4. SERVICES SECTION -->
+    <section id="services" class="space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-brand-green font-bold text-xs uppercase tracking-widest">අපගේ සේවාවන්</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-brown">විශ්වාසවන්ත හා කාර්යක්ෂම සේවාව</h2>
+        <div class="w-24 h-1 bg-brand-gold mx-auto rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border-t-4 border-brand-green hover:-translate-y-1.5 transition-all space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center text-3xl">🥥</div>
+          <h3 class="font-display text-xl font-bold text-brand-brown">පොල් මිලදී ගැනීම &amp; විකිණීම</h3>
+          <p class="text-xs sm:text-sm text-brand-brown/80 leading-relaxed">ප්‍රමාණය (cm) අනුව වර්ග කළ හොඳම තත්ත්වයේ වියළි පොල් ගෙඩි සිල්ලරට සහ තොග වශයෙන්.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border-t-4 border-brand-gold hover:-translate-y-1.5 transition-all space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 flex items-center justify-center text-3xl">🛢️</div>
+          <h3 class="font-display text-xl font-bold text-brand-brown">සුදු සහ සාමාන්‍ය පොල්තෙල්</h3>
+          <p class="text-xs sm:text-sm text-brand-brown/80 leading-relaxed">පිරිසිදු සුදු පොල්තෙල් සහ සාමාන්‍ය පොල්තෙල් කිසිදු කලවමකින් තොරව සාධාරණ මිලට.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border-t-4 border-brand-brown hover:-translate-y-1.5 transition-all space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center text-3xl">☀️</div>
+          <h3 class="font-display text-xl font-bold text-brand-brown">කොප්පරා ගනුදෙනු</h3>
+          <p class="text-xs sm:text-sm text-brand-brown/80 leading-relaxed">හොඳින් වියළන ලද කොප්පරා ඉහළම වෙළඳපොළ මිලට මිලදී ගැනීම සහ සැපයීම.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border-t-4 border-brand-green hover:-translate-y-1.5 transition-all space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center text-3xl">🌴</div>
+          <h3 class="font-display text-xl font-bold text-brand-brown">පොල් කැඩීමේ සේවාව</h3>
+          <p class="text-xs sm:text-sm text-brand-brown/80 leading-relaxed">ඔබගේ ඉඩමේ පොල් කැඩීම, එකතු කිරීම සහ පැටවීම ආරක්ෂිතව හා පළපුරුදු ලෙස.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE BUY / SELL CALCULATOR & WHATSAPP ORDER FORM -->
+    <section id="order" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-brand-green font-bold text-xs uppercase tracking-widest">මාර්ගගත ඇණවුම් &amp; මිල ගණනය</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-brown">පොල්, පොල්තෙල් &amp; කොප්පරා</h2>
+        <p class="text-sm text-brand-brown/80">ඔබට අවශ්‍ය ප්‍රමාණය තෝරන්න — මුළු මුදල ඉබේම ගණනය වී WhatsApp හරහා ක්ෂණිකව ඇණවුම යැවිය හැක.</p>
+      </div>
+
+      <div class="bg-amber-50 border-2 border-amber-300 text-amber-950 rounded-2xl px-5 py-3.5 text-center text-xs sm:text-sm font-bold shadow-sm">
+        ⚠️ වැදගත් දැනුම්දීමයි: වෙළඳපොළ තත්ත්වයන් අනුව මෙහි සඳහන් මිල ගණන් දෛනිකව වෙනස් විය හැක.
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-7 shadow-xl border border-brand-brown/10">
+          <div class="grid grid-cols-2 gap-2 bg-brand-cream p-1.5 rounded-2xl mb-6 border border-brand-gold/40">
+            <button type="button" id="tabBuy" onclick="setOrderMode('buy')" class="tab-btn active py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+              🛒 අපෙන් මිලදී ගන්න
+            </button>
+            <button type="button" id="tabSell" onclick="setOrderMode('sell')" class="tab-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-brand-brown hover:bg-brand-creamDark cursor-pointer">
+              💰 අපට විකුණන්න
+            </button>
+          </div>
+          <div id="productsContainer" class="space-y-6"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-gradient-to-b from-brand-brownDark to-brand-brown text-white rounded-3xl p-6 sm:p-7 shadow-2xl border-2 border-brand-gold/70 lg:sticky lg:top-24 space-y-5">
+          <h3 id="summaryTitle" class="font-display text-2xl font-extrabold text-[#FFE8A8]">ඇණවුම් සාරාංශය (මිලදී ගැනීම)</h3>
+
+          <div id="summaryList" class="border-y border-white/15 py-3.5 min-h-[80px] text-xs sm:text-sm space-y-2">
+            <p class="text-white/70">වම් පැත්තෙන් අවශ්‍ය අයිතම සහ ප්‍රමාණය තෝරන්න.</p>
+          </div>
+
+          <div class="flex items-baseline justify-between">
+            <span class="text-sm font-semibold text-white/90">ඇස්තමේන්තු මුළු මුදල:</span>
+            <strong id="grandTotal" class="font-display text-3xl sm:text-4xl text-brand-goldLight">රු. 0</strong>
+          </div>
+
+          <div class="space-y-3 pt-1">
+            <div>
+              <label for="custName" class="block text-xs font-bold text-white/85 mb-1">ඔබගේ නම *</label>
+              <input id="custName" type="text" placeholder="උදා: කමල් පෙරේරා" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/25 text-sm text-white placeholder-white/50 outline-none focus:border-brand-gold" />
+            </div>
+            <div>
+              <label for="custPhone" class="block text-xs font-bold text-white/85 mb-1">දුරකථන අංකය *</label>
+              <input id="custPhone" type="tel" placeholder="07X XXX XXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/25 text-sm text-white placeholder-white/50 outline-none focus:border-brand-gold" />
+            </div>
+            <div>
+              <label for="custLocation" class="block text-xs font-bold text-white/85 mb-1">ලිපිනය / ප්‍රදේශය *</label>
+              <input id="custLocation" type="text" placeholder="උදා: ගනේවත්ත / කුරුණෑගල" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/25 text-sm text-white placeholder-white/50 outline-none focus:border-brand-gold" />
+            </div>
+            <div>
+              <label for="targetWaSelect" class="block text-xs font-bold text-white/85 mb-1">ඇණවුම යැවිය යුතු WhatsApp අංකය</label>
+              <select id="targetWaSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-brownDark border border-white/25 text-sm text-white outline-none focus:border-brand-gold"></select>
+            </div>
+          </div>
+
+          <button type="button" onclick="sendWhatsAppOrder()" class="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#2ee573] text-[#0B2D18] font-extrabold text-sm sm:text-base shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer">
+            📲 WhatsApp මගින් ඇණවුම දැනුම් දෙන්න
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COCONUT PLUCKING REMINDER MANAGER -->
+    <section id="reminder" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-brand-green font-bold text-xs uppercase tracking-widest">ස්වයංක්‍රීය දින ගණනය</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-brown">පොල් කැඩීමේ මතක් කිරීම</h2>
+        <p class="text-sm text-brand-brown/80">කැඩූ දිනය ඇතුළත් කර මාස 2කින් හෝ 3කින් ඊළඟ දිනය සකසා, Calendar (.ics) හෝ WhatsApp මගින් මතක් කිරීම් ලබාගන්න.</p>
+      </div>
+
+      <div id="dueBanner" class="hidden bg-amber-100 border-2 border-amber-500 text-amber-950 px-5 py-4 rounded-2xl font-bold text-sm shadow-md"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-xl border-t-4 border-brand-green border-x border-b border-brand-brown/10">
+          <h3 id="reminderFormHeading" class="font-display text-2xl font-extrabold text-brand-brown mb-4">➕ නව පොල් කැඩීමක් එක් කරන්න</h3>
+          <form id="pluckForm" onsubmit="saveReminder(event)" class="space-y-3.5">
+            <input type="hidden" id="editReminderId" />
+            <div>
+              <label for="landName" class="block text-xs font-bold text-brand-brownDark mb-1">ඉඩමේ නම / ප්‍රදේශය *</label>
+              <input id="landName" type="text" required placeholder="උදා: ගනේවත්ත වත්ත" class="w-full px-3.5 py-2.5 rounded-xl border border-brand-brown/25 bg-[#FFFDF9] text-sm outline-none focus:border-brand-green" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="lastPluckedDate" class="block text-xs font-bold text-brand-brownDark mb-1">පොල් කැඩූ දිනය *</label>
+                <input id="lastPluckedDate" type="date" required onchange="autoCalcNextDate()" class="w-full px-3 py-2.5 rounded-xl border border-brand-brown/25 bg-[#FFFDF9] text-sm outline-none focus:border-brand-green" />
+              </div>
+              <div>
+                <label for="monthsInterval" class="block text-xs font-bold text-brand-brownDark mb-1">ඊළඟ කාලය</label>
+                <select id="monthsInterval" onchange="autoCalcNextDate()" class="w-full px-3 py-2.5 rounded-xl border border-brand-brown/25 bg-[#FFFDF9] text-sm font-semibold outline-none focus:border-brand-green">
+                  <option value="2">මාස 2කින්</option>
+                  <option value="3" selected>මාස 3කින්</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="nextPluckedDate" class="block text-xs font-bold text-brand-brownDark mb-1">ඊළඟ කැඩීමේ දිනය (වෙනස් කළ හැක)</label>
+              <input id="nextPluckedDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-brand-gold/70 bg-amber-50/50 text-sm font-bold outline-none focus:border-brand-green" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="pickerName" class="block text-xs font-bold text-brand-brownDark mb-1">කඩන්නාගේ නම *</label>
+                <input id="pickerName" type="text" required placeholder="උදා: සුනිල්" class="w-full px-3.5 py-2.5 rounded-xl border border-brand-brown/25 bg-[#FFFDF9] text-sm outline-none focus:border-brand-green" />
+              </div>
+              <div>
+                <label for="pickerPhone" class="block text-xs font-bold text-brand-brownDark mb-1">කඩන්නාගේ WhatsApp අංකය *</label>
+                <input id="pickerPhone" type="tel" required placeholder="07X XXX XXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-brand-brown/25 bg-[#FFFDF9] text-sm outline-none focus:border-brand-green" />
+              </div>
+            </div>
+            <div>
+              <label for="ownerReminderWaSelect" class="block text-xs font-bold text-brand-brownDark mb-1">ඔබේ WhatsApp අංකය (Notification සඳහා)</label>
+              <select id="ownerReminderWaSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-brand-brown/25 bg-[#FFFDF9] text-sm font-semibold outline-none focus:border-brand-green"></select>
+            </div>
+            <div>
+              <label for="reminderNotes" class="block text-xs font-bold text-brand-brownDark mb-1">සටහන් (විකල්ප)</label>
+              <textarea id="reminderNotes" rows="2" placeholder="උදා: ගස් 50ක් පමණ" class="w-full px-3.5 py-2.5 rounded-xl border border-brand-brown/25 bg-[#FFFDF9] text-sm outline-none focus:border-brand-green resize-none"></textarea>
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button type="submit" id="saveReminderBtn" class="flex-1 py-3 px-4 rounded-xl bg-brand-forest hover:bg-brand-greenLight text-white font-bold text-sm shadow-md transition cursor-pointer">
+                💾 සුරකින්න
+              </button>
+              <button type="button" id="cancelReminderEditBtn" onclick="resetReminderForm()" class="hidden py-3 px-4 rounded-xl bg-brand-creamDark text-brand-brown font-bold text-sm cursor-pointer">
+                අවලංගු
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-xl border-t-4 border-brand-brown border-x border-b border-brand-brown/10">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display text-2xl font-extrabold text-brand-brown">📋 සුරැකි කැඩීම් ලැයිස්තුව</h3>
+            <span id="reminderCount" class="px-3 py-1 rounded-full bg-brand-cream border border-brand-gold/50 text-xs font-bold text-brand-brown">0</span>
+          </div>
+          <div id="remindersList" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. VISION & MISSION SECTION -->
+    <section id="vision" class="space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-brand-green font-bold text-xs uppercase tracking-widest">අපේ අරමුණ</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-brown">අපගේ දැක්ම සහ මෙහෙවර</h2>
+        <div class="w-24 h-1 bg-brand-gold mx-auto rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <div class="bg-white ornate-card rounded-3xl p-8 space-y-4 hover:-translate-y-1 transition-transform">
+          <div class="flex items-center gap-3">
+            <span class="w-12 h-12 rounded-2xl bg-brand-forest text-brand-cream flex items-center justify-center text-2xl">👁️</span>
+            <h3 class="font-display text-3xl font-extrabold text-brand-forest">දැක්ම</h3>
+          </div>
+          <p class="font-bold text-brand-gold text-xl">“මා නොව ඔබ...”</p>
+          <p class="text-sm sm:text-base text-brand-brown/95 italic leading-relaxed">
+            "උත්ථාන වීර්යයත්, අධිෂ්ඨානයත් ලොව බලවත්ම අවිය ලෙස හඳුනාගත් "යශ්මිත" ව්‍යාපාරය, දැයේ මානව සම්පත සවිබල ගන්වා තම දෙපයින් නැඟී සිට ඔසවා තැබීමට මම අදිටන් කරගනිමි..."
+          </p>
+        </div>
+
+        <div class="bg-white ornate-card rounded-3xl p-8 space-y-4 hover:-translate-y-1 transition-transform">
+          <div class="flex items-center gap-3">
+            <span class="w-12 h-12 rounded-2xl bg-brand-brown text-brand-cream flex items-center justify-center text-2xl">🧭</span>
+            <h3 class="font-display text-3xl font-extrabold text-brand-brown">මෙහෙවර</h3>
+          </div>
+          <p class="text-sm sm:text-base text-brand-brown/95 italic leading-relaxed pt-2">
+            "මෙම ව්‍යාපාරය හුදෙක් ලාභ ලැබීමේ අරමුණින්ම සිදු කරන්නක් නොව, දුගී දුප්පත් හා අසරණ ජනතාව සඳහා සාධාරණය ඉටු කිරීමයි. එපමණක් නොව, ලොව විශිෂ්ටතම නාමයක් ගොඩනැඟීම මාගේ පරම අභිප්‍රායයි..."
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       8. FOOTER
+       ========================================== -->
+  <footer class="bg-brand-brownDark text-brand-cream border-t-4 border-brand-gold py-10 px-4 text-center space-y-4">
+    <div class="w-14 h-14 mx-auto rounded-full bg-brand-cream border-2 border-brand-gold p-0.5 flex items-center justify-center overflow-hidden shadow-lg">
+      <!-- <img src="logo.jpg" alt="යශ්මිත ව්‍යාපාරිකයෝ" class="w-full h-full object-cover rounded-full" /> -->
+      <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Footer Logo">
+        <circle cx="60" cy="60" r="56" fill="#F9F5EC" stroke="#4E2E1E" stroke-width="4"/>
+        <circle cx="60" cy="60" r="49" fill="none" stroke="#C89B3C" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M46 86 Q40 66 44 46" stroke="#4E2E1E" stroke-width="5" stroke-linecap="round"/>
+        <path d="M44 46 C32 36, 20 38, 16 47 C27 42, 36 44, 44 50 Z" fill="#1E4631"/>
+        <path d="M74 86 Q80 66 76 46" stroke="#4E2E1E" stroke-width="5" stroke-linecap="round"/>
+        <path d="M76 46 C88 36, 100 38, 104 47 C93 42, 84 44, 76 50 Z" fill="#1E4631"/>
+        <circle cx="53" cy="78" r="8.5" fill="#4E2E1E"/>
+        <circle cx="67" cy="78" r="8.5" fill="#2E190E"/>
+        <circle cx="60" cy="69" r="9" fill="#5C3622" stroke="#E3C06E" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <p class="font-display text-3xl font-extrabold text-brand-goldLight">යශ්මිත ව්‍යාපාරිකයෝ</p>
+    <p class="text-xs sm:text-sm text-brand-cream/80 max-w-xl mx-auto">
+      පොල් කැඩීම, පොල්, සුදු පොල්තෙල්, සාමාන්‍ය පොල්තෙල් සහ කොප්පරා මිලදී ගැනීම හා විකිණීමේ ඔබේ විශ්වාසවන්ත සහකරු...
+    </p>
+    <div class="flex flex-wrap justify-center gap-3 pt-1">
+      <a id="footerPhone1Link" href="tel:0773664116" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-sm font-bold transition">
+        📞 <span id="footerPhone1Text">077 366 4116</span>
+      </a>
+      <a id="footerPhone2Link" href="https://wa.me/94757203375" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/50 text-[#9CF2B9] text-sm font-bold transition">
+        💬 <span id="footerPhone2Text">075 720 3375</span> (WhatsApp)
+      </a>
+    </div>
+    <div class="pt-2 flex items-center justify-center gap-2">
+      <button type="button" onclick="openSettingsModal()" class="text-xs text-brand-cream/55 hover:text-brand-goldLight underline cursor-pointer transition" aria-label="Settings">
+        ⚙️
+      </button>
+    </div>
+    <p class="text-xs text-brand-cream/60 border-t border-white/10 pt-4 max-w-4xl mx-auto">
+      &copy; 2026 යශ්මිත ව්‍යාපාරිකයෝ. සියලුම හිමිකම් ඇවිරිණි.
+    </p>
+  </footer>
+
+  <!-- ==========================================
+       9. DISCREET PASSWORD-PROTECTED ADMIN MODAL
+       ========================================== -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-brand-gold overflow-hidden">
+      <div class="bg-gradient-to-r from-brand-forest to-brand-brownDark text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-display text-2xl font-extrabold text-brand-goldLight flex items-center gap-2">
+          <span>⚙️</span> Admin Settings
+        </h3>
+        <button type="button" onclick="closeSettingsModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1 space-y-5">
+        <div id="adminAuthBox" class="space-y-4 py-4">
+          <div class="text-center space-y-2">
+            <div class="w-14 h-14 mx-auto rounded-full bg-brand-cream border-2 border-brand-gold flex items-center justify-center text-2xl">🔒</div>
+            <h4 class="font-display text-2xl font-bold text-brand-brown">ආරක්ෂිත පිවිසුම</h4>
+            <p class="text-sm text-brand-brown/80">මිල ගණන්, cm ප්‍රමාණයන් සහ දුරකථන අංක වෙනස් කිරීමට මුරපදය ඇතුළත් කරන්න.</p>
+          </div>
+          <div class="max-w-sm mx-auto space-y-3">
+            <input id="adminPasswordInput" type="password" autocomplete="off" onkeydown="if(event.key==='Enter') verifyAdminPassword()" class="w-full px-4 py-3 rounded-xl border border-brand-brown/30 text-sm outline-none focus:border-brand-forest focus:ring-2 focus:ring-brand-forest/20" />
+            <button type="button" onclick="verifyAdminPassword()" class="w-full py-3 rounded-xl bg-brand-forest hover:bg-brand-greenLight text-white font-bold text-sm shadow-md transition cursor-pointer">
+              🔓 පිවිසෙන්න
+            </button>
+          </div>
+        </div>
+
+        <div id="adminEditorBox" class="hidden space-y-5">
+          <div class="flex gap-2 bg-brand-cream p-1.5 rounded-2xl">
+            <button type="button" id="adminTabPrices" onclick="switchAdminTab('prices')" class="admin-tab active flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+              💰 මිල ගණන් &amp; cm ප්‍රමාණයන්
+            </button>
+            <button type="button" id="adminTabPhones" onclick="switchAdminTab('phones')" class="admin-tab flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold text-brand-brown transition cursor-pointer">
+              📞 දුරකථන අංක
+            </button>
+          </div>
+
+          <div id="adminPricesPanel" class="space-y-3"></div>
+
+          <div id="adminPhonesPanel" class="hidden space-y-4">
+            <div class="bg-brand-cream/70 p-4 rounded-2xl border border-brand-gold/40 space-y-3">
+              <div>
+                <label for="editPhone1Label" class="block text-xs font-bold text-brand-brown mb-1">Phone 1 Label</label>
+                <input id="editPhone1Label" type="text" class="w-full px-3.5 py-2 rounded-xl border border-brand-brown/25 text-sm bg-white" />
+              </div>
+              <div>
+                <label for="editPhone1Number" class="block text-xs font-bold text-brand-brown mb-1">Phone 1 Number</label>
+                <input id="editPhone1Number" type="text" class="w-full px-3.5 py-2 rounded-xl border border-brand-brown/25 text-sm font-bold bg-white" />
+              </div>
+            </div>
+
+            <div class="bg-brand-cream/70 p-4 rounded-2xl border border-brand-gold/40 space-y-3">
+              <div>
+                <label for="editPhone2Label" class="block text-xs font-bold text-brand-brown mb-1">Phone 2 Label (WhatsApp)</label>
+                <input id="editPhone2Label" type="text" class="w-full px-3.5 py-2 rounded-xl border border-brand-brown/25 text-sm bg-white" />
+              </div>
+              <div>
+                <label for="editPhone2Number" class="block text-xs font-bold text-brand-brown mb-1">Phone 2 Number (WhatsApp)</label>
+                <input id="editPhone2Number" type="text" class="w-full px-3.5 py-2 rounded-xl border border-brand-brown/25 text-sm font-bold bg-white" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-3 border-t border-brand-brown/15">
+            <button type="button" onclick="saveAdminSettings()" class="flex-1 py-3 px-4 rounded-xl bg-brand-forest hover:bg-brand-greenLight text-white font-bold text-sm cursor-pointer">
+              💾 වෙනස්කම් සුරකින්න
+            </button>
+            <button type="button" onclick="resetAdminDefaults()" class="py-3 px-4 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs sm:text-sm cursor-pointer">
+              🔄 මුල් තත්ත්වයට පත් කරන්න
+            </button>
+            <button type="button" onclick="lockAndCloseAdmin()" class="py-3 px-4 rounded-xl bg-brand-creamDark hover:bg-brand-brown hover:text-white text-brand-brown font-bold text-xs sm:text-sm cursor-pointer">
+              🔒 Lock &amp; Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-brand-forest text-white px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-brand-gold text-xs sm:text-sm font-bold transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none"></div>
+
+  <!-- ==========================================
+       JAVASCRIPT LOGIC
+       ========================================== -->
+  <script>
+    const CONFIG_KEY = 'yashmitha_config_v5';
+    const REMINDERS_KEY = 'yashmitha_reminders_v5';
+    const _k = [89,97,115,104,109,105,116,104,97,32,67,111,99,111,110,117,116,32,66,117,115,105,110,101,115,115];
+
+    let hasEntered = false;
+    let speechPlayed = false;
+    let splashTimer = null;
+
+    function speakWelcome() {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance('Yashmitha Coconut Business');
+          utter.lang = 'en-US';
+          utter.rate = 0.92;
+          utter.pitch = 1.0;
+          utter.volume = 1.0;
+
+          const voices = window.speechSynthesis.getVoices();
+          const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+          if (enVoice) utter.voice = enVoice;
+
+          window.speechSynthesis.speak(utter);
+          speechPlayed = true;
+        }
+      } catch (e) {
+        // Silently ignore if browser blocks autoplay speech
+      }
+    }
+
+    function enterWebsite(playVoice = false) {
+      if (playVoice && !speechPlayed) {
+        speakWelcome();
+      }
+      if (hasEntered) return;
+      hasEntered = true;
+      clearTimeout(splashTimer);
+      const splash = document.getElementById('splashScreen');
+      if (splash) {
+        splash.classList.add('splash-hide');
+        setTimeout(() => {
+          splash.style.display = 'none';
+        }, 720);
+      }
+    }
+
+    function triggerFirstInteractionVoice() {
+      if (!speechPlayed) {
+        speakWelcome();
+      }
+      document.removeEventListener('click', triggerFirstInteractionVoice);
+      document.removeEventListener('touchstart', triggerFirstInteractionVoice);
+    }
+    document.addEventListener('click', triggerFirstInteractionVoice, { once: true });
+    document.addEventListener('touchstart', triggerFirstInteractionVoice, { once: true });
+
+    const DEFAULT_CONFIG = {
+      phones: {
+        phone1: { label: 'ප්‍රධාන දුරකථන', number: '077 366 4116' },
+        phone2: { label: 'ප්‍රධාන WhatsApp', number: '075 720 3375' }
+      },
+      categories: [
+        {
+          title: '🥥 පොල් වර්ග (ප්‍රමාණය අනුව)',
+          items: [
+            { id: 'coco_xl', name: 'ලොකුම පොල් (12.5cm ට වඩා වැඩි)', unit: 'ගෙඩි', sellPrice: 200, buyPrice: 200, note: '12.5cm >' },
+            { id: 'coco_lg', name: 'මධ්‍යම / ලොකු පොල් (12.5cm ප්‍රමාණය)', unit: 'ගෙඩි', sellPrice: 180, buyPrice: 180, note: '12.5cm' },
+            { id: 'coco_md', name: '12.5cm ට අඩු පොල්', unit: 'ගෙඩි', sellPrice: 155, buyPrice: 155, note: 'රු. 150 – 160 අතර' },
+            { id: 'coco_sm', name: 'කුඩාම පොල්', unit: 'ගෙඩි', sellPrice: 120, buyPrice: 120, note: 'කුඩා ප්‍රමාණය' }
+          ]
+        },
+        {
+          title: '🛢️ පොල්තෙල් වර්ග',
+          items: [
+            { id: 'oil_white', name: 'සුදු පොල්තෙල් (බෝතලය)', unit: 'බෝතල්', sellPrice: 1300, buyPrice: 1300, note: 'පිරිසිදු සුදු පොල්තෙල්' },
+            { id: 'oil_other', name: 'අනිත් පොල්තෙල් (බෝතලය)', unit: 'බෝතල්', sellPrice: 800, buyPrice: 800, note: 'සාමාන්‍ය පොල්තෙල්' }
+          ]
+        },
+        {
+          title: '☀️ කොප්පරා & වෙනත් සේවා',
+          items: [
+            { id: 'copra', name: 'කොප්පරා (කිලෝ 1කට)', unit: 'kg', sellPrice: 480, buyPrice: 420, note: 'හොඳින් වියළන ලද කොප්පරා' },
+            { id: 'plucking', name: 'පොල් කැඩීමේ සේවාව (ගසකට)', unit: 'ගස්', sellPrice: 250, buyPrice: 250, note: 'පළපුරුදු සේවාව' }
+          ]
+        }
+      ]
+    };
+
+    function cloneDefaults() {
+      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    }
+
+    let appConfig = loadConfig();
+    let reminders = loadReminders();
+    let orderMode = 'buy';
+    let quantities = {};
+    let adminUnlocked = false;
+    let toastTimer = null;
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(CONFIG_KEY);
+        if (!raw) return cloneDefaults();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.phones || !Array.isArray(parsed.categories)) return cloneDefaults();
+        return parsed;
+      } catch (e) {
+        return cloneDefaults();
+      }
+    }
+
+    function loadReminders() {
+      try {
+        return JSON.parse(localStorage.getItem(REMINDERS_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function normalizeLKPhone(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      if (digits.startsWith('94')) return digits;
+      if (digits.startsWith('0')) return '94' + digits.slice(1);
+      return '94' + digits;
+    }
+
+    function formatLKR(amount) {
+      return 'රු. ' + Number(amount || 0).toLocaleString('en-LK');
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = String(str ?? '');
+      return d.innerHTML;
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = `fixed bottom-5 right-5 z-50 px-5 py-3.5 rounded-2xl shadow-2xl border-2 text-xs sm:text-sm font-bold transition-all duration-300 pointer-events-none ${
+        isError ? 'bg-red-700 text-white border-red-300' : 'bg-brand-forest text-white border-brand-gold'
+      }`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    function getAllItems() {
+      return appConfig.categories.flatMap(c => c.items);
+    }
+
+    function syncQuantities() {
+      const next = {};
+      getAllItems().forEach(i => { next[i.id] = quantities[i.id] || 0; });
+      quantities = next;
+    }
+
+    function applyPhoneDisplays() {
+      const p1 = appConfig.phones.phone1;
+      const p2 = appConfig.phones.phone2;
+      const wa1 = normalizeLKPhone(p1.number);
+      const wa2 = normalizeLKPhone(p2.number);
+      const tel1 = p1.number.replace(/\s+/g, '');
+
+      document.getElementById('heroPhone1Text').textContent = p1.number;
+      document.getElementById('heroPhone1Link').href = `tel:${tel1}`;
+      document.getElementById('heroPhone2Text').textContent = p2.number;
+      document.getElementById('heroPhone2Link').href = `https://wa.me/${wa2}`;
+      document.getElementById('headerWaLink').href = `https://wa.me/${wa2}`;
+
+      document.getElementById('footerPhone1Text').textContent = p1.number;
+      document.getElementById('footerPhone1Link').href = `tel:${tel1}`;
+      document.getElementById('footerPhone2Text').textContent = p2.number;
+      document.getElementById('footerPhone2Link').href = `https://wa.me/${wa2}`;
+
+      const optionsHtml = `
+        <option value="${wa2}">${escapeHtml(p2.number)} (${escapeHtml(p2.label)})</option>
+        <option value="${wa1}">${escapeHtml(p1.number)} (${escapeHtml(p1.label)})</option>
+      `;
+      document.getElementById('targetWaSelect').innerHTML = optionsHtml;
+      document.getElementById('ownerReminderWaSelect').innerHTML = optionsHtml;
+    }
+
+    /* ORDER CALCULATOR */
+    function setOrderMode(mode) {
+      orderMode = mode;
+      document.getElementById('tabBuy').classList.toggle('active', mode === 'buy');
+      document.getElementById('tabSell').classList.toggle('active', mode === 'sell');
+      document.getElementById('summaryTitle').textContent =
+        mode === 'buy' ? 'ඇණවුම් සාරාංශය (මිලදී ගැනීම)' : 'විකුණුම් සාරාංශය (අපට දීම)';
+      renderProducts();
+      updateSummary();
+    }
+
+    function changeQty(id, delta) {
+      quantities[id] = Math.max(0, (quantities[id] || 0) + delta);
+      const inp = document.getElementById('qty-' + id);
+      if (inp) inp.value = quantities[id];
+      updateSummary();
+    }
+
+    function setQty(id, val) {
+      const n = parseInt(val, 10);
+      quantities[id] = Number.isFinite(n) && n > 0 ? n : 0;
+      updateSummary();
+    }
+
+    function renderProducts() {
+      const container = document.getElementById('productsContainer');
+      container.innerHTML = appConfig.categories.map(cat => `
+        <div>
+          <div class="text-xs sm:text-sm font-extrabold text-brand-forest bg-brand-cream px-3.5 py-2 rounded-xl border border-brand-gold/40 mb-2">
+            ${escapeHtml(cat.title)}
+          </div>
+          <div class="divide-y divide-dashed divide-brand-brown/15">
+            ${cat.items.map(item => {
+              const price = orderMode === 'buy' ? item.sellPrice : item.buyPrice;
+              return `
+                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <p class="font-bold text-sm sm:text-[15px] text-brand-brownDark">${escapeHtml(item.name)}</p>
+                    <p class="text-xs font-bold text-brand-green mt-0.5">${formatLKR(price)} / ${escapeHtml(item.unit)}</p>
+                    ${item.note ? `<p class="text-[11px] text-brand-brown/65 mt-0.5">${escapeHtml(item.note)}</p>` : ''}
+                  </div>
+                  <div class="flex items-center gap-2 self-end sm:self-center">
+                    <button type="button" onclick="changeQty('${item.id}', -1)" class="w-9 h-9 rounded-full bg-brand-cream hover:bg-brand-creamDark border border-brand-brown/25 font-bold text-base cursor-pointer">−</button>
+                    <input id="qty-${item.id}" type="number" min="0" value="${quantities[item.id] || 0}" oninput="setQty('${item.id}', this.value)" class="w-16 text-center py-1.5 rounded-xl border border-brand-brown/25 font-bold text-sm bg-[#FFFDF9]" />
+                    <button type="button" onclick="changeQty('${item.id}', 1)" class="w-9 h-9 rounded-full bg-brand-cream hover:bg-brand-creamDark border border-brand-brown/25 font-bold text-base cursor-pointer">+</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateSummary() {
+      const list = document.getElementById('summaryList');
+      let total = 0;
+      const lines = [];
+
+      getAllItems().forEach(item => {
+        const q = quantities[item.id] || 0;
+        if (q > 0) {
+          const price = orderMode === 'buy' ? item.sellPrice : item.buyPrice;
+          const sub = q * price;
+          total += sub;
+          lines.push(`
+            <div class="flex justify-between gap-2">
+              <span>${escapeHtml(item.name)} (${q} ${escapeHtml(item.unit)})</span>
+              <strong class="text-[#FFE8A8]">${formatLKR(sub)}</strong>
+            </div>
+          `);
+        }
+      });
+
+      list.innerHTML = lines.length
+        ? lines.join('')
+        : '<p class="text-white/70">වම් පැත්තෙන් අවශ්‍ය අයිතම සහ ප්‍රමාණය තෝරන්න.</p>';
+      document.getElementById('grandTotal').textContent = formatLKR(total);
+    }
+
+    function sendWhatsAppOrder() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const loc = document.getElementById('custLocation').value.trim();
+      const targetWa = document.getElementById('targetWaSelect').value;
+
+      const selected = getAllItems().filter(item => (quantities[item.id] || 0) > 0);
+      if (selected.length === 0) {
+        showToast('කරුණාකර අවම වශයෙන් එක් අයිතමයක ප්‍රමාණයක් තෝරන්න.', true);
+        return;
+      }
+      if (!name || !phone || !loc) {
+        showToast('කරුණාකර නම, දුරකථන අංකය සහ ලිපිනය සම්පූර්ණ කරන්න.', true);
+        return;
+      }
+
+      let total = 0;
+      const lines = selected.map(item => {
+        const q = quantities[item.id];
+        const price = orderMode === 'buy' ? item.sellPrice : item.buyPrice;
+        const sub = q * price;
+        total += sub;
+        return `• ${item.name}: ${q} ${item.unit} = ${formatLKR(sub)}`;
+      });
+
+      const modeText = orderMode === 'buy' ? 'මිලදී ගැනීමේ ඇණවුමක්' : 'අපට විකිණීමේ දැනුම්දීමක්';
+      const msg =
+        `🌴 *යශ්මිත ව්‍යාපාරිකයෝ - නව ${modeText}* 🌴\n\n` +
+        `👤 නම: ${name}\n` +
+        `📞 දුරකථන: ${phone}\n` +
+        `📍 ප්‍රදේශය: ${loc}\n\n` +
+        `📦 *විස්තරය:*\n${lines.join('\n')}\n\n` +
+        `💰 *ඇස්තමේන්තු මුළු මුදල:* ${formatLKR(total)}\n\n` +
+        `_(දෛනික වෙළඳපොළ අනුව මිල ගණන් වෙනස් විය හැක)_`;
+
+      window.open(`https://wa.me/${targetWa}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    /* REMINDER MANAGER */
+    function toInputDate(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addMonths(dateStr, months) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return toInputDate(new Date(y, (m - 1) + Number(months), d));
+    }
+
+    function autoCalcNextDate() {
+      const last = document.getElementById('lastPluckedDate').value;
+      const months = document.getElementById('monthsInterval').value;
+      if (last) document.getElementById('nextPluckedDate').value = addMonths(last, months);
+    }
+
+    function saveReminder(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editReminderId').value;
+      const rec = {
+        id: editId || String(Date.now()),
+        landName: document.getElementById('landName').value.trim(),
+        lastDate: document.getElementById('lastPluckedDate').value,
+        months: document.getElementById('monthsInterval').value,
+        nextDate: document.getElementById('nextPluckedDate').value,
+        pickerName: document.getElementById('pickerName').value.trim(),
+        pickerPhone: document.getElementById('pickerPhone').value.trim(),
+        ownerWa: document.getElementById('ownerReminderWaSelect').value,
+        notes: document.getElementById('reminderNotes').value.trim()
+      };
+
+      if (editId) {
+        reminders = reminders.map(r => r.id === editId ? rec : r);
+        showToast('පොල් කැඩීමේ දිනය යාවත්කාලීන කරන ලදී!');
+      } else {
+        reminders.unshift(rec);
+        showToast('නව පොල් කැඩීමේ Reminder එක සුරකින ලදී!');
+      }
+
+      try { localStorage.setItem(REMINDERS_KEY, JSON.stringify(reminders)); } catch (err) {}
+      resetReminderForm();
+      renderReminders();
+    }
+
+    function editReminder(id) {
+      const r = reminders.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById('editReminderId').value = r.id;
+      document.getElementById('landName').value = r.landName;
+      document.getElementById('lastPluckedDate').value = r.lastDate;
+      document.getElementById('monthsInterval').value = r.months;
+      document.getElementById('nextPluckedDate').value = r.nextDate;
+      document.getElementById('pickerName').value = r.pickerName;
+      document.getElementById('pickerPhone').value = r.pickerPhone;
+      if (r.ownerWa) document.getElementById('ownerReminderWaSelect').value = r.ownerWa;
+      document.getElementById('reminderNotes').value = r.notes || '';
+      document.getElementById('reminderFormHeading').textContent = '✏️ Reminder එක වෙනස් කරන්න';
+      document.getElementById('saveReminderBtn').textContent = '✏️ යාවත්කාලීන කරන්න';
+      document.getElementById('cancelReminderEditBtn').classList.remove('hidden');
+      document.getElementById('reminder').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function deleteReminder(id) {
+      reminders = reminders.filter(r => r.id !== id);
+      try { localStorage.setItem(REMINDERS_KEY, JSON.stringify(reminders)); } catch (err) {}
+      renderReminders();
+      showToast('සටහන මකා දමන ලදී.');
+    }
+
+    function resetReminderForm() {
+      document.getElementById('pluckForm').reset();
+      document.getElementById('editReminderId').value = '';
+      document.getElementById('reminderFormHeading').textContent = '➕ නව පොල් කැඩීමක් එක් කරන්න';
+      document.getElementById('saveReminderBtn').textContent = '💾 සුරකින්න';
+      document.getElementById('cancelReminderEditBtn').classList.add('hidden');
+      document.getElementById('lastPluckedDate').value = toInputDate(new Date());
+      autoCalcNextDate();
+    }
+
+    function sendReminderWa(id, role) {
+      const r = reminders.find(x => x.id === id);
+      if (!r) return;
+      const phone = role === 'picker'
+        ? normalizeLKPhone(r.pickerPhone)
+        : (r.ownerWa || normalizeLKPhone(appConfig.phones.phone2.number));
+      const msg =
+        `🌴 *යශ්මිත ව්‍යාපාරිකයෝ - පොල් කැඩීමේ මතක් කිරීම* 🌴\n\n` +
+        `📍 ඉඩම: ${r.landName}\n` +
+        `📅 කැඩූ දිනය: ${r.lastDate}\n` +
+        `⏰ ඊළඟ කැඩීමේ දිනය: *${r.nextDate}*\n` +
+        `👷 කඩන්නා: ${r.pickerName} (${r.pickerPhone})` +
+        (r.notes ? `\n📝 සටහන: ${r.notes}` : '');
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function downloadICS(id) {
+      const r = reminders.find(x => x.id === id);
+      if (!r) return;
+      const d = r.nextDate.replace(/-/g, '');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Yashmitha Vyaparikayo//Reminder//SI',
+        'BEGIN:VEVENT',
+        `UID:${r.id}@yashmitha`,
+        `DTSTART;VALUE=DATE:${d}`,
+        `SUMMARY:පොල් කැඩීම - ${r.landName}`,
+        `DESCRIPTION:කඩන්නා: ${r.pickerName} (${r.pickerPhone})`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `pol-kadima-${r.nextDate}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Calendar (.ics) ගොනුව බාගත විය!');
+    }
+
+    function renderReminders() {
+      const list = document.getElementById('remindersList');
+      const banner = document.getElementById('dueBanner');
+      const count = document.getElementById('reminderCount');
+      const today = toInputDate(new Date());
+
+      count.textContent = reminders.length;
+      const due = reminders.filter(r => r.nextDate <= today);
+      if (due.length > 0) {
+        banner.classList.remove('hidden');
+        banner.textContent = `🔔 අවධානයට: ඉඩම් ${due.length}ක පොල් කැඩීමේ දිනය පැමිණ ඇත හෝ ඉක්මවා ඇත!`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      if (reminders.length === 0) {
+        list.innerHTML = '<div class="text-center py-10 bg-brand-cream/60 rounded-2xl border border-dashed border-brand-gold/60 text-sm text-brand-brown/75">තවම සටහන් ඇතුළත් කර නැත. වම් පැත්තෙන් පළමු දිනය එක් කරන්න.</div>';
+        return;
+      }
+
+      list.innerHTML = reminders.map(r => {
+        const isDue = r.nextDate <= today;
+        return `
+          <div class="rounded-2xl p-4 sm:p-5 border ${isDue ? 'bg-amber-50 border-amber-400 border-l-4 border-l-amber-600' : 'bg-[#FFFEFB] border-brand-brown/15 border-l-4 border-l-brand-forest'} space-y-2.5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-display text-xl font-bold text-brand-brownDark">📍 ${escapeHtml(r.landName)}</h4>
+              <span class="text-xs font-bold px-3 py-1 rounded-full ${isDue ? 'bg-amber-200 text-amber-950' : 'bg-emerald-100 text-brand-forest'}">
+                ${isDue ? '⚠️ කැඩීමට කාලයයි' : 'ඊළඟ: ' + escapeHtml(r.nextDate)}
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-brand-brown/85">
+              කැඩූ දිනය: <strong>${escapeHtml(r.lastDate)}</strong> • මාස ${escapeHtml(r.months)} • කඩන්නා: <strong>${escapeHtml(r.pickerName)}</strong> (${escapeHtml(r.pickerPhone)})
+            </p>
+            ${r.notes ? `<p class="text-xs text-brand-green italic">📝 ${escapeHtml(r.notes)}</p>` : ''}
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="sendReminderWa('${r.id}', 'owner')" class="px-3 py-1.5 rounded-xl bg-[#25D366] text-[#0B2D18] text-xs font-bold cursor-pointer">📲 මට WhatsApp</button>
+              <button type="button" onclick="sendReminderWa('${r.id}', 'picker')" class="px-3 py-1.5 rounded-xl bg-brand-gold text-brand-brownDark text-xs font-bold cursor-pointer">👷 කඩන්නාට WhatsApp</button>
+              <button type="button" onclick="downloadICS('${r.id}')" class="px-3 py-1.5 rounded-xl bg-blue-100 text-blue-900 text-xs font-bold cursor-pointer">📅 Calendar (.ics)</button>
+              <button type="button" onclick="editReminder('${r.id}')" class="px-3 py-1.5 rounded-xl bg-brand-creamDark text-brand-brown text-xs font-bold cursor-pointer">✏️ වෙනස් කරන්න</button>
+              <button type="button" onclick="deleteReminder('${r.id}')" class="px-3 py-1.5 rounded-xl bg-red-100 text-red-800 text-xs font-bold ml-auto cursor-pointer" title="මකන්න">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ADMIN SETTINGS MODAL */
+    function openSettingsModal() {
+      const modal = document.getElementById('settingsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      syncAdminView();
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settingsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function lockAndCloseAdmin() {
+      adminUnlocked = false;
+      closeSettingsModal();
+    }
+
+    function syncAdminView() {
+      const auth = document.getElementById('adminAuthBox');
+      const editor = document.getElementById('adminEditorBox');
+      if (adminUnlocked) {
+        auth.classList.add('hidden');
+        editor.classList.remove('hidden');
+        populateAdminFields();
+      } else {
+        auth.classList.remove('hidden');
+        editor.classList.add('hidden');
+        document.getElementById('adminPasswordInput').value = '';
+      }
+    }
+
+    function verifyAdminPassword() {
+      const val = document.getElementById('adminPasswordInput').value.trim();
+      const expected = String.fromCharCode(..._k);
+      if (val === expected) {
+        adminUnlocked = true;
+        syncAdminView();
+        showToast('පිවිසුම සාර්ථකයි!');
+      } else {
+        showToast('වැරදි මුරපදයකි! කරුණාකර නැවත උත්සාහ කරන්න.', true);
+      }
+    }
+
+    function switchAdminTab(tab) {
+      document.getElementById('adminTabPrices').classList.toggle('active', tab === 'prices');
+      document.getElementById('adminTabPhones').classList.toggle('active', tab === 'phones');
+      document.getElementById('adminPricesPanel').classList.toggle('hidden', tab !== 'prices');
+      document.getElementById('adminPhonesPanel').classList.toggle('hidden', tab !== 'phones');
+    }
+
+    function populateAdminFields() {
+      document.getElementById('editPhone1Label').value = appConfig.phones.phone1.label;
+      document.getElementById('editPhone1Number').value = appConfig.phones.phone1.number;
+      document.getElementById('editPhone2Label').value = appConfig.phones.phone2.label;
+      document.getElementById('editPhone2Number').value = appConfig.phones.phone2.number;
+
+      const panel = document.getElementById('adminPricesPanel');
+      panel.innerHTML = appConfig.categories.map(cat => `
+        <div class="space-y-3">
+          <p class="text-xs font-extrabold text-brand-forest bg-brand-cream px-3 py-1.5 rounded-lg border border-brand-gold/40">${escapeHtml(cat.title)}</p>
+          ${cat.items.map(item => `
+            <div class="bg-[#FFFEFB] p-3.5 rounded-2xl border border-brand-brown/15 space-y-2.5 shadow-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <div class="sm:col-span-6">
+                  <label class="block text-[10px] font-bold text-brand-brown/75 mb-0.5">නම / ප්‍රමාණය</label>
+                  <input type="text" data-id="${item.id}" data-field="name" value="${escapeHtml(item.name)}" class="w-full px-2.5 py-1.5 rounded-lg border border-brand-brown/25 text-xs font-bold bg-white" />
+                </div>
+                <div class="sm:col-span-4">
+                  <label class="block text-[10px] font-bold text-brand-brown/75 mb-0.5">cm සටහන / මිල පරාසය</label>
+                  <input type="text" data-id="${item.id}" data-field="note" value="${escapeHtml(item.note || '')}" class="w-full px-2.5 py-1.5 rounded-lg border border-brand-brown/25 text-xs bg-white" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] font-bold text-brand-brown/75 mb-0.5">ඒකකය</label>
+                  <input type="text" data-id="${item.id}" data-field="unit" value="${escapeHtml(item.unit)}" class="w-full px-2.5 py-1.5 rounded-lg border border-brand-brown/25 text-xs bg-white" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <div>
+                  <label class="block text-[10px] font-bold text-brand-green mb-0.5">විකුණන මිල (රු.)</label>
+                  <input type="number" min="0" data-id="${item.id}" data-field="sellPrice" value="${item.sellPrice}" class="w-full px-2.5 py-1.5 rounded-lg border border-brand-green/40 text-xs font-bold bg-emerald-50/40" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-brand-brown mb-0.5">මිලදී ගන්නා මිල (රු.)</label>
+                  <input type="number" min="0" data-id="${item.id}" data-field="buyPrice" value="${item.buyPrice}" class="w-full px-2.5 py-1.5 rounded-lg border border-brand-gold/60 text-xs font-bold bg-amber-50/40" />
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function saveAdminSettings() {
+      if (!adminUnlocked) return;
+      const p1Num = document.getElementById('editPhone1Number').value.trim();
+      const p1Lbl = document.getElementById('editPhone1Label').value.trim();
+      const p2Num = document.getElementById('editPhone2Number').value.trim();
+      const p2Lbl = document.getElementById('editPhone2Label').value.trim();
+
+      if (p1Num) appConfig.phones.phone1.number = p1Num;
+      if (p1Lbl) appConfig.phones.phone1.label = p1Lbl;
+      if (p2Num) appConfig.phones.phone2.number = p2Num;
+      if (p2Lbl) appConfig.phones.phone2.label = p2Lbl;
+
+      const map = {};
+      document.querySelectorAll('#adminPricesPanel input[data-id]').forEach(inp => {
+        const id = inp.dataset.id;
+        const field = inp.dataset.field;
+        if (!map[id]) map[id] = {};
+        if (field === 'sellPrice' || field === 'buyPrice') {
+          const num = parseFloat(inp.value);
+          map[id][field] = Number.isFinite(num) && num >= 0 ? num : 0;
+        } else {
+          map[id][field] = inp.value.trim();
+        }
+      });
+
+      appConfig.categories.forEach(cat => {
+        cat.items.forEach(item => {
+          if (map[item.id]) {
+            if (typeof map[item.id].sellPrice === 'number') item.sellPrice = map[item.id].sellPrice;
+            if (typeof map[item.id].buyPrice === 'number') item.buyPrice = map[item.id].buyPrice;
+            if (map[item.id].name) item.name = map[item.id].name;
+            if (typeof map[item.id].note === 'string') item.note = map[item.id].note;
+            if (map[item.id].unit) item.unit = map[item.id].unit;
+          }
+        });
+      });
+
+      try { localStorage.setItem(CONFIG_KEY, JSON.stringify(appConfig)); } catch (e) {}
+      applyPhoneDisplays();
+      renderProducts();
+      updateSummary();
+      showToast('මිල ගණන්, cm ප්‍රමාණයන් සහ දුරකථන අංක සාර්ථකව සුරකින ලදී!');
+    }
+
+    function resetAdminDefaults() {
+      if (!adminUnlocked) return;
+      appConfig = cloneDefaults();
+      try { localStorage.removeItem(CONFIG_KEY); } catch (e) {}
+      syncQuantities();
+      applyPhoneDisplays();
+      populateAdminFields();
+      renderProducts();
+      updateSummary();
+      showToast('මුල් මිල ගණන් සහ දුරකථන අංක නැවත පිහිටුවන ලදී.');
+    }
+
+    window.onload = function () {
+      syncQuantities();
+      applyPhoneDisplays();
+      renderProducts();
+      updateSummary();
+      resetReminderForm();
+      renderReminders();
+
+      // Auto-play voice greeting immediately on load
+      speakWelcome();
+
+      // Automatically fade out the splash screen after 3.5 seconds
+      splashTimer = setTimeout(() => {
+        enterWebsite(false);
+      }, 3500);
+    };
+  </script>
+</body>
+</html>
+```
